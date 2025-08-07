@@ -1,0 +1,58 @@
+
+public class Main
+{
+    public static String rev(String str){
+        
+        if(str.isEmpty()) return "";
+        
+        return rev(str.substring(1))+str.charAt(0);
+    }
+    public static boolean palindrome(String str,int l, int r){
+        
+        if(l>=r) return true;
+        
+        if(str.charAt(l)!=str.charAt(r)) return false;
+        
+        return palindrome(str,l+1,r-1);
+    }
+    public static int sum(int n){
+        
+        if(n==0) return 0;
+        
+        return n%10+sum(n/10);
+    }
+    public static int d(int n){
+        
+        if(n==0) return 0;
+        
+        return n%2 + 10*d(n/2);
+    }
+    public static void check(int arr[],int index,int n, int max , int min){
+        
+        if(index == n ) {
+         System.out.println(max+"<--max");   
+         System.out.println(min+"<--min");   
+            return ;
+        }
+        
+        if(arr[index]>max) max = arr[index] ;
+        if(arr[index]<min) min = arr[index] ;
+        
+        check(arr,index+1,n,max,min);
+        
+        
+    }
+	public static void main(String[] args) {
+		int n=10;
+		String si="Hello";
+		System.out.println(d(n));
+		System.out.println(rev(si));
+		System.out.println(sum(12345));
+		int arr[]={1, 4, 3, -5, -4, 8, 6};
+		int max=arr[0];
+		int min=arr[1];
+        check(arr,0,arr.length,max,min);
+         String s="abbaa";
+        System.out.println(palindrome(s,0,s.length()-1));
+	}
+}
